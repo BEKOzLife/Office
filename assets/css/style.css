@@ -199,6 +199,7 @@ button { font-family: inherit; }
 
 .hero-art img {
   width: 100%;
+  height: auto;
   max-width: 420px;
   border-radius: 26px;
   border: 1px solid rgba(255, 255, 255, .75);
