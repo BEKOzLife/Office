@@ -13,7 +13,7 @@ index.html              화면 뼈대 (헤더 · 히어로 · 요약 카드 · �
 assets/css/style.css    밝고 따뜻한 미니멀 카드 UI (모바일·PC 반응형)
 assets/js/app.js        data/dashboard.json 을 fetch 해 렌더링
 data/dashboard.json     ← 매일 아침 갱신하는 유일한 파일
-images/hero-picku.png   히어로 일러스트
+images/hero-picku.webp 히어로 일러스트 (webp, jpg 폴백)
 ```
 
 ## 매일 아침 갱신하는 법
