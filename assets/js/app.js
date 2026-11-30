@@ -74,6 +74,22 @@
     }
   }
 
+  function inline(str) {
+    return esc(str).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  }
+
+  function formatPost(text) {
+    return String(text || "").split(/\n{2,}/).map(function (block) {
+      var t = block.trim();
+      if (!t) return "";
+      if (/^-{3,}$/.test(t)) return '<hr class="hr">';
+      if (t.charAt(0) === ">") {
+        return '<div class="quote">' + inline(t.replace(/^>\s?/gm, "")) + "</div>";
+      }
+      return '<p class="pb">' + inline(t).replace(/\n/g, "<br>") + "</p>";
+    }).join("");
+  }
+
   function itemById(id) {
     if (!state.data) return null;
     for (var i = 0; i < state.data.items.length; i++) {
@@ -260,7 +276,7 @@
           '<button type="button" class="mini-btn" data-copy="tags-comma" data-id="' + esc(item.id) + '">태그 복사 (쉼표형)</button>' +
           '<span class="modal-note">네이버 블로그에 그대로 붙여넣으세요</span>' +
         "</div>" +
-        '<div class="post-body">' + esc(item.body || "") + "</div>" +
+        '<div class="post-body">' + formatPost(item.body) + "</div>" +
         '<div class="tags-block">' +
           "<h3>검색 태그 15개</h3>" +
           '<div class="tag-pill-row">' + pills + "</div>" +
