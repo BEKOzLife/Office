@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>피꾸 비서실 · 베코 님의 하루를 한눈에</title>
+<meta name="description" content="베코 님의 블로그·경매·체험단 소식을 한 장에 모은 피꾸 비서실 대시보드" />
+<meta name="theme-color" content="#F7F5EF" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='18' fill='%23B7DC55'/><text x='32' y='45' font-size='38' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23fff'>%E3%85%8D</text></svg>" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<div class="page">
+
+  <!-- ── 헤더 ───────────────────────────────────── -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">ㅍ</div>
+      <div class="brand-text">
+        <div class="brand-title">피꾸 비서실</div>
+        <div class="brand-sub">베코 님의 하루를 한눈에</div>
+      </div>
+    </div>
+    <div class="date-badge" id="date-badge">불러오는 중…</div>
+  </header>
+
+  <main>
+    <!-- ── 히어로 ───────────────────────────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="hero-eyebrow" id="hero-eyebrow">MONDAY · 11 / 30</div>
+        <h1 class="hero-title" id="hero-title">베코 님, 오늘도 제가 챙겨둘게요</h1>
+        <p class="hero-sub" id="hero-sub"></p>
+        <ul class="hero-badges" id="hero-badges"></ul>
+      </div>
+      <div class="hero-art">
+        <img src="images/hero-picku.png" alt="책상 앞에서 노트북을 보는 연두색 피꾸 캐릭터 일러스트" loading="eager" />
+      </div>
+    </section>
+
+    <!-- ── 요약 카드 3개 ─────────────────────────── -->
+    <section class="summary" id="summary" aria-label="오늘의 요약"></section>
+
+    <!-- ── 필터 + 검색 ───────────────────────────── -->
+    <section class="toolbar" aria-label="목록 필터와 검색">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.55 13.46l4.24 4.25 1.42-1.42-4.25-4.24A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+        <input id="search-input" type="search" inputmode="search" placeholder="글 · 일정 · 물건으로 검색" aria-label="검색" autocomplete="off" />
+      </div>
+    </section>
+
+    <div class="result-line" id="result-line" hidden></div>
+
+    <!-- ── 카드 목록 ─────────────────────────────── -->
+    <section class="feed" id="feed" aria-live="polite"></section>
+
+    <div class="empty" id="empty" hidden>
+      <div class="empty-emoji">🫧</div>
+      <p>찾으시는 기록이 없어요. 다른 말로 검색해 볼까요?</p>
+    </div>
+
+    <!-- ── 푸터 ─────────────────────────────────── -->
+    <footer class="footer">
+      <p id="footer-note"></p>
+      <p class="footer-updated" id="footer-updated"></p>
+    </footer>
+  </main>
+</div>
+
+<!-- ── 상세 모달 ─────────────────────────────────── -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" aria-label="닫기">✕</button>
+    <div class="modal-head">
+      <div class="modal-chips" id="modal-chips"></div>
+      <h2 id="modal-title"></h2>
+      <p class="modal-summary" id="modal-summary"></p>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
